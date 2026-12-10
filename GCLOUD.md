@@ -8,13 +8,13 @@ Research credits ($5K) are linked to billing account `01285A-D36ACD-ECD092`.
 |---|---|
 | APIs enabled: Vertex AI, Compute Engine, Gemini API, IAM, Cloud Quotas, Storage, Org Policy | done |
 | Service account `gb-runner@rnnbrain.iam.gserviceaccount.com` with roles: Vertex AI User, Compute Admin, Service Account User, Storage Admin, Service Usage Consumer | done |
-| JSON key for the service account | **blocked** by org policy `iam.disableServiceAccountKeyCreation` (see below) |
+| JSON key for the service account | done (`gb-runner-key.json`, kept outside the repo). Key creation allowed for project `rnnbrain` only |
 | Gemini through Vertex AI | works: `gemini-3-flash-preview`, `gemini-3.1-pro-preview` (location `global`) |
 | GPU quota | **0 GPUs (all regions)**. Auto-denied on day 1 (new project). Retry in 1–2 days |
 
 ## Getting a JSON key (no Google login needed afterwards)
 
-New organizations block service-account keys by default. To allow keys **only in this project**,
+Already done on 2026-12-10. For reference, new organizations block service-account keys by default; to allow keys **only in this project**,
 an org admin opens the Cloud Console:
 
 1. IAM & Admin → IAM → select the **organization** `palerma-org` → grant yourself **Organization Policy Administrator**.

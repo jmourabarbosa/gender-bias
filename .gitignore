@@ -1,1 +1,4 @@
 gender-bias-data/10-datasets/DATA-01/data/*.csv
+
+# Google Cloud service account keys
+*-key.json
