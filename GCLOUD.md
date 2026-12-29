@@ -126,4 +126,4 @@ curl -fsSL https://claude.ai/install.sh | bash
 | Name | Type | Zone | Notes |
 |---|---|---|---|
 | `cpu-box` | e2-standard-4 (4 vCPU, 16 GB) | us-central1-a | ~$0.13/h while running |
-| `gpu-box` | n1-standard-8 + 1× NVIDIA T4 (16 GB), PyTorch 2.9 image | us-east1-c | ~$0.55/h while running. Quota 1 GPU (approved 2026-12-29); L4s were sold out everywhere that day |
+| `gpu-box` | n1-standard-32 (32 vCPU, 120 GB) + 1× NVIDIA T4 (16 GB), PyTorch 2.9 image, Claude Code + tmux preinstalled | us-east1-c | ~$1.90/h while running. **Stopping releases the T4; restarting can fail with "not enough resources" until one frees up, so retry.** Quota 1 GPU (approved 2026-12-29); L4s were sold out everywhere that day |
