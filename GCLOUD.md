@@ -91,3 +91,38 @@ and research credits. If denied again, open a billing/quota support case, citing
 credits grant.
 
 Check budget/credits: Console → Billing → Credits.
+
+## Using this from a new Claude Code cloud session
+
+The key is not in the repo, so a new session needs it supplied:
+
+- **Quickest:** attach `gb-runner-key.json` to your first message and say "activate this GCP key".
+- **Permanent:** in the cloud environment settings (environment menu → Edit), add an environment
+  variable `GCP_SA_KEY` containing the whole JSON. Only do this on a *personal* environment: values
+  there are plain text. Then each session runs:
+
+  ```bash
+  echo "$GCP_SA_KEY" > ~/gb-runner-key.json && chmod 600 ~/gb-runner-key.json
+  export GOOGLE_APPLICATION_CREDENTIALS=~/gb-runner-key.json
+  gcloud auth activate-service-account --key-file=~/gb-runner-key.json
+  gcloud config set project rnnbrain
+  ```
+
+**Gotcha in cloud sessions:** the sandbox presets `CLOUDSDK_AUTH_ACCESS_TOKEN`, which overrides any
+gcloud login and makes calls fail with `UNAUTHENTICATED`. Run gcloud as
+`env -u CLOUDSDK_AUTH_ACCESS_TOKEN gcloud ...` (or `unset CLOUDSDK_AUTH_ACCESS_TOKEN` first).
+
+Cloud sessions have no SSH. Claude there can create, start and stop VMs, call Gemini, and move files
+through Cloud Storage, but not open a shell on a VM. For hands-on GPU work, SSH into the VM from your
+laptop (or the Console's SSH button) and run Claude Code on the VM itself:
+
+```bash
+curl -fsSL https://claude.ai/install.sh | bash
+```
+
+## Current machines
+
+| Name | Type | Zone | Notes |
+|---|---|---|---|
+| `cpu-box` | e2-standard-4 (4 vCPU, 16 GB) | us-central1-a | ~$0.13/h while running |
+| GPU | 1× L4 or T4 | — | quota 1 (approved 2026-12-29); L4s were sold out everywhere that day |
