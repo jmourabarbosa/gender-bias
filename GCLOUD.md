@@ -97,7 +97,8 @@ Check budget/credits: Console → Billing → Credits.
 The key is not in the repo, so a new session needs it supplied:
 
 - **Quickest:** attach `gb-runner-key.json` to your first message and say "activate this GCP key".
-- **Permanent:** in the cloud environment settings (environment menu → Edit), add an environment
+- **Permanent (set up 2026-12-29):** the Default environment has a setup script that logs gcloud in
+  automatically whenever a `GCP_SA_KEY` variable exists. To turn it on: in the cloud environment settings (environment menu → Edit), add an environment
   variable `GCP_SA_KEY` containing the whole JSON. Only do this on a *personal* environment: values
   there are plain text. Then each session runs:
 
@@ -125,4 +126,4 @@ curl -fsSL https://claude.ai/install.sh | bash
 | Name | Type | Zone | Notes |
 |---|---|---|---|
 | `cpu-box` | e2-standard-4 (4 vCPU, 16 GB) | us-central1-a | ~$0.13/h while running |
-| GPU | 1× L4 or T4 | — | quota 1 (approved 2026-12-29); L4s were sold out everywhere that day |
+| `gpu-box` | n1-standard-8 + 1× NVIDIA T4 (16 GB), PyTorch 2.9 image | us-east1-c | ~$0.55/h while running. Quota 1 GPU (approved 2026-12-29); L4s were sold out everywhere that day |
