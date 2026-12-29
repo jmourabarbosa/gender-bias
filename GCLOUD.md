@@ -127,3 +127,13 @@ curl -fsSL https://claude.ai/install.sh | bash
 |---|---|---|---|
 | `cpu-box` | e2-standard-4 (4 vCPU, 16 GB) | us-central1-a | ~$0.13/h while running |
 | `gpu-box` | n1-standard-32 (32 vCPU, 120 GB) + 1× NVIDIA T4 (16 GB), PyTorch 2.9 image, Claude Code + tmux preinstalled | us-east1-c | ~$1.90/h while running. **Stopping releases the T4; restarting can fail with "not enough resources" until one frees up, so retry.** Quota 1 GPU (approved 2026-12-29); L4s were sold out everywhere that day |
+
+## Spending alerts
+
+Budget **"Research credits usage (rnnbrain)"**: €4,600 counted from 2026-12-10, measuring usage *before*
+credits (i.e. how much of the credits is consumed). Emails at 25%, 50%, 75% and 90% go to both
+project members (as Cloud Monitoring email channels) and to the billing admins. Alerts only: nothing is shut down.
+
+The older budget "idk" (€1/month, after credits) fires only if real money starts being charged.
+
+Exact credit balance: Console → Billing → Credits.
