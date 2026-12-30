@@ -156,3 +156,11 @@ Exact credit balance: Console → Billing → Credits.
   **Raised to 96 in us-central1, europe-west4 and asia-southeast1 (approved by Google Support, 2026-12-30)**, so a full 8×A100 Spot machine (a2-highgpu-8g) fits in each.
 - Test job specs: a container `us-docker.pkg.dev/vertex-ai/training/pytorch-gpu.2-4.py310:latest`,
   `scheduling.strategy = SPOT`, service account `gb-runner`. Jobs are listed at Console → Vertex AI → Training → Custom jobs.
+
+## Other resources available without asking (checked 2026-12-30)
+
+- **Cloud TPUs** (API enabled), per zone: v6e (Trillium) 16 chips on-demand + 16 Spot; v5e 16 (+16 Spot);
+  v5p 16 on-demand, **768 Spot**; v2/v3 16 (+48 Spot). Need JAX or PyTorch/XLA code, not CUDA.
+- **Vertex AI model serving** (deploy an open model as an API endpoint): 1× L4, T4 or V100 per region, plus Spot variants.
+- **Gemini on Vertex**: shared dynamic quota (no request needed); Batch prediction is ~50% cheaper for large evals.
+- **Free TPU program**: TPU Research Cloud (sites.research.google/trc). Apply separately, gives free TPU time.
