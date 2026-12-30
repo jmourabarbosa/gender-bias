@@ -147,3 +147,12 @@ Exact credit balance: Console → Billing → Credits.
 - Vertex AI custom training has **separate** quotas: Spot (preemptible) **A100: 8 in us-central1 and
   europe-west4**, Spot T4: 1 per region. Usable for batch training jobs (a script or container that runs and exits),
   not interactive sessions; jobs can be pre-empted and should checkpoint.
+
+### Vertex AI Spot A100 tests (2026-12-30)
+
+- 1×A100 jobs in us-central1 and europe-west4: queued ~14 min, ran 30 s. 2×A100 jobs in both regions at
+  once: queued ~25 min, ran 30 s, ~235 TFLOPS fp16 per job. So 4 A100s ran at the same time.
+- Spot CPU limit for Vertex jobs is 42 per region (a2-highgpu-1g = 12, -2g = 24, -4g = 48, -8g = 96 vCPUs).
+  Requests for 96 in us-central1, europe-west4 and asia-southeast1 are pending.
+- Test job specs: a container `us-docker.pkg.dev/vertex-ai/training/pytorch-gpu.2-4.py310:latest`,
+  `scheduling.strategy = SPOT`, service account `gb-runner`. Jobs are listed at Console → Vertex AI → Training → Custom jobs.
