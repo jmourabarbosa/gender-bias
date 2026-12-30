@@ -137,3 +137,13 @@ project members (as Cloud Monitoring email channels) and to the billing admins. 
 The older budget "idk" (€1/month, after credits) fires only if real money starts being charged.
 
 Exact credit balance: Console → Billing → Credits.
+
+## Getting more GPUs (status 2026-12-30)
+
+- Compute Engine: `GPUS_ALL_REGIONS` = 1 (in use by `gpu-box`). Automatic requests for 4 and for 2 were
+  denied on 2026-12-30; Spot GPUs count against the same cap. CPUs (all regions) raised to 96.
+  Next step: a human-reviewed request (Console → Quotas → `GPUs (all regions)` → Edit, then follow the
+  "contact sales/support" link on the denial), citing the research credits grant.
+- Vertex AI custom training has **separate** quotas: Spot (preemptible) **A100: 8 in us-central1 and
+  europe-west4**, Spot T4: 1 per region. Usable for batch training jobs (a script or container that runs and exits),
+  not interactive sessions; jobs can be pre-empted and should checkpoint.
