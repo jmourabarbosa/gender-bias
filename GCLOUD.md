@@ -159,7 +159,7 @@ Exact credit balance: Console → Billing → Credits.
 
 ## Other resources available without asking (checked 2026-12-30)
 
-- **Cloud TPUs** (API enabled), per zone: v6e (Trillium) 16 chips on-demand + 16 Spot; v5e 16 (+16 Spot);
+- **Cloud TPUs** (API enabled; **tested 2026-12-30: a Spot v6e-1 in europe-west4-a ran JAX at ~777 TFLOPS bf16**; us-east1-d and us-east5-b refused), per zone: v6e (Trillium) 16 chips on-demand + 16 Spot; v5e 16 (+16 Spot);
   v5p 16 on-demand, **768 Spot**; v2/v3 16 (+48 Spot). Need JAX or PyTorch/XLA code, not CUDA.
 - **Vertex AI model serving** (deploy an open model as an API endpoint): 1× L4, T4 or V100 per region, plus Spot variants.
 - **Gemini on Vertex**: shared dynamic quota (no request needed); Batch prediction is ~50% cheaper for large evals.
