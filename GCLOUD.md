@@ -153,6 +153,6 @@ Exact credit balance: Console → Billing → Credits.
 - 1×A100 jobs in us-central1 and europe-west4: queued ~14 min, ran 30 s. 2×A100 jobs in both regions at
   once: queued ~25 min, ran 30 s, ~235 TFLOPS fp16 per job. So 4 A100s ran at the same time.
 - Spot CPU limit for Vertex jobs is 42 per region (a2-highgpu-1g = 12, -2g = 24, -4g = 48, -8g = 96 vCPUs).
-  Requests for 96 in us-central1, europe-west4 and asia-southeast1 are pending.
+  **Raised to 96 in us-central1, europe-west4 and asia-southeast1 (approved by Google Support, 2026-12-30)**, so a full 8×A100 Spot machine (a2-highgpu-8g) fits in each.
 - Test job specs: a container `us-docker.pkg.dev/vertex-ai/training/pytorch-gpu.2-4.py310:latest`,
   `scheduling.strategy = SPOT`, service account `gb-runner`. Jobs are listed at Console → Vertex AI → Training → Custom jobs.
