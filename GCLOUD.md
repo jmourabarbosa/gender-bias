@@ -164,3 +164,16 @@ Exact credit balance: Console → Billing → Credits.
 - **Vertex AI model serving** (deploy an open model as an API endpoint): 1× L4, T4 or V100 per region, plus Spot variants.
 - **Gemini on Vertex**: shared dynamic quota (no request needed); Batch prediction is ~50% cheaper for large evals.
 - **Free TPU program**: TPU Research Cloud (sites.research.google/trc). Apply separately, gives free TPU time.
+
+## Checking credits used (exact, from Google)
+
+The credits budget publishes its measured spend to Pub/Sub topic `budget-alerts` several times a day.
+Read the latest report (costAmount = € of credits used since 2026-12-10, out of €4,600):
+
+```bash
+gcloud pubsub subscriptions pull budget-alerts-sub --project=rnnbrain --limit=20 --format=json \
+  | python3 -c 'import sys,json,base64; [print(json.loads(base64.b64decode(m["message"]["data"]))["costAmount"]) for m in json.load(sys.stdin)]'
+```
+
+2026-12-31 report: €996 used (Google's figures lag several hours; the Dec 31 A100 jobs were probably not all counted yet).
+Vertex AI Spot A100 jobs actually cost ≈ €3.80 per A100-hour (Dec 30: 108 A100-hours ≈ €410).
